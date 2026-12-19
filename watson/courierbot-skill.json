@@ -1,0 +1,27 @@
+{
+  "name": "CourierBot",
+  "description": "Asistente virtual para consultas de estado, cotización, horarios y sedes de CourierApp",
+  "language": "es",
+  "intents": [
+    {"intent": "saludo", "examples": [{"text": "Hola"}, {"text": "Buenas tardes"}, {"text": "Buenos días"}]},
+    {"intent": "consultar_estado", "examples": [{"text": "¿Dónde está mi pedido?"}, {"text": "Estado del pedido CR-1A2B3C4D"}, {"text": "Seguimiento de mi envío"}]},
+    {"intent": "cotizar_envio", "examples": [{"text": "¿Cuánto cuesta enviar de Lima a Cusco?"}, {"text": "Cotización de 3 kg"}, {"text": "Precio de envío"}]},
+    {"intent": "horario_atencion", "examples": [{"text": "¿A qué hora atienden?"}, {"text": "¿Abren los sábados?"}, {"text": "Horario de atención"}]},
+    {"intent": "consultar_sedes", "examples": [{"text": "¿Cuáles son las sedes?"}, {"text": "¿Tienen agencia en Arequipa?"}]},
+    {"intent": "despedida", "examples": [{"text": "Gracias"}, {"text": "Hasta luego"}, {"text": "Chao"}]}
+  ],
+  "entities": [
+    {"entity": "codigo_pedido", "values": [{"type": "patterns", "patterns": ["CR-[A-Z0-9]{8}"]}]},
+    {"entity": "ciudad", "values": [{"type": "synonyms", "value": "Lima"}, {"type": "synonyms", "value": "Cusco"}, {"type": "synonyms", "value": "Arequipa"}, {"type": "synonyms", "value": "Trujillo"}]},
+    {"entity": "peso_kg", "values": [{"type": "patterns", "patterns": ["\\d+([.,]\\d+)?\\s*kg"]}]}
+  ],
+  "dialog_nodes": [
+    {"dialog_node": "bienvenida", "conditions": "welcome", "output": {"text": "Hola, soy CourierBot. Puedo consultar el estado de tu pedido, cotizar un envío o indicarte horarios y sedes."}},
+    {"dialog_node": "nodo_estado", "conditions": "#consultar_estado", "output": {"text": "Indícame el código de seguimiento (formato CR-XXXXXXXX) para consultar el estado."}},
+    {"dialog_node": "nodo_cotizar", "conditions": "#cotizar_envio", "output": {"text": "Para cotizar necesito origen, destino y peso en kg."}},
+    {"dialog_node": "nodo_horario", "conditions": "#horario_atencion", "output": {"text": "Atendemos de lunes a sábado, de 8:00 a. m. a 7:00 p. m."}},
+    {"dialog_node": "nodo_sedes", "conditions": "#consultar_sedes", "output": {"text": "Sedes: Lima (Miraflores), Cusco (Centro), Arequipa (Cercado), Trujillo (Centro)."}},
+    {"dialog_node": "nodo_despedida", "conditions": "#despedida", "output": {"text": "¡Gracias por usar CourierApp! Que tengas un buen día."}},
+    {"dialog_node": "anything_else", "conditions": "anything_else", "output": {"text": "No entendí. Puedo ayudarte con estado de pedido, cotización, horarios o sedes."}}
+  ]
+}

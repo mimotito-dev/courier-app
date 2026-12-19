@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block body %}
+<h3>CourierBot – Asistente virtual</h3>
+<p style="color:#555;font-size:14px">
+  Estructura compatible con <strong>IBM Watson Assistant</strong>
+  (intenciones, entidades y diálogo). Skill JSON: <code>watson/courierbot-skill.json</code>
+</p>
+
+<div style="background:#f0f6ff;border:1px solid #c5d8f0;border-radius:8px;padding:16px;max-width:640px">
+  <form method="post" style="display:flex;gap:8px;flex-wrap:wrap">
+    <input name="mensaje" placeholder="Ej: Estado del pedido CR-F660D57F  |  Cotizar Lima a Cusco 3 kg  |  ¿Horario?"
+           style="flex:1;min-width:220px" required autofocus>
+    <button type="submit">Enviar</button>
+  </form>
+
+  {% if historial %}
+  <div style="margin-top:16px">
+    {% for m in historial %}
+      {% if m.rol == 'usuario' %}
+        <div style="background:#e8eef7;padding:10px 12px;border-radius:8px;margin:8px 0">
+          <strong>Tú:</strong> {{ m.texto }}
+        </div>
+      {% else %}
+        <div style="background:#e6f6e9;padding:10px 12px;border-radius:8px;margin:8px 0">
+          <strong>CourierBot:</strong> {{ m.texto }}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p style="margin-top:14px;color:#666;font-size:13px">
+    Prueba: «Hola» · «Estado CR-XXXXXXXX» · «Cotizar de Lima a Arequipa 2 kg» · «¿A qué hora atienden?» · «Sedes»
+  </p>
+  {% endif %}
+</div>
+
+<details style="margin-top:18px">
+  <summary style="cursor:pointer;color:#1a56a0;font-weight:bold">Intenciones del skill (Watson)</summary>
+  <ul style="font-size:13px;line-height:1.6">
+    <li><code>saludo</code> – Hola, Buenas tardes</li>
+    <li><code>consultar_estado</code> – Estado del pedido CR-…</li>
+    <li><code>cotizar_envio</code> – Cotizar Lima a Cusco 3 kg</li>
+    <li><code>horario_atencion</code> – ¿A qué hora atienden?</li>
+    <li><code>consultar_sedes</code> – ¿Cuáles son las sedes?</li>
+    <li><code>despedida</code> – Gracias, Hasta luego</li>
+  </ul>
+</details>
+{% endblock %}

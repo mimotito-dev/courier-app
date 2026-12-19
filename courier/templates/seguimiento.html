@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h3>Consultar estado del pedido</h3>
+<form method="get"><input name="codigo" value="{{codigo}}" placeholder="Código de seguimiento"><button>Consultar</button></form>
+{% if codigo and pedido %}<table><tr><th>Código</th><th>Estado</th><th>Sede actual</th><th>Última actualización</th></tr>
+<tr><td>{{pedido.codigo}}</td><td>{{pedido.estado}}</td><td>{{pedido.sede_actual}}</td><td>{{pedido.actualizado}}</td></tr></table>
+{% elif codigo %}<div class="error">No se encontró un pedido con ese código.</div>{% endif %}
+{% endblock %}

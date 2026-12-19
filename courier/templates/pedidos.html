@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h3>Registrar pedido</h3>
+<form method="post">
+Remitente <select name="cliente_id">{% for c in clientes %}<option value="{{c.id}}">{{c.nombre}}</option>{% endfor %}</select>
+<input name="destinatario" placeholder="Destinatario">
+Origen <select name="origen">{% for s in sedes %}<option>{{s}}</option>{% endfor %}</select>
+Destino <select name="destino">{% for s in sedes %}<option>{{s}}</option>{% endfor %}</select>
+<input name="descripcion" placeholder="Descripción del paquete"><button>Registrar</button></form>
+<table><tr><th>Código</th><th>Remitente</th><th>Destinatario</th><th>Ruta</th><th>Estado</th></tr>
+{% for p in pedidos %}<tr><td>{{p.codigo}}</td><td>{{p.remitente}}</td><td>{{p.destinatario}}</td><td>{{p.origen}} → {{p.destino}}</td><td>{{p.estado}}</td></tr>{% endfor %}</table>
+{% endblock %}

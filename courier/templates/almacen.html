@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h3>Registrar ingreso a almacén</h3>
+<form method="post">
+<input name="codigo" placeholder="Código del pedido">
+<select name="estado_paquete">{% for e in estados %}<option>{{e}}</option>{% endfor %}</select>
+<input name="responsable" placeholder="Responsable"><input name="observaciones" placeholder="Observaciones">
+<button>Registrar ingreso</button></form>
+<table><tr><th>Pedido</th><th>Estado paquete</th><th>Responsable</th><th>Observaciones</th><th>Fecha</th></tr>
+{% for i in ingresos %}<tr><td>{{i.codigo}}</td><td>{{i.estado_paquete}}</td><td>{{i.responsable}}</td><td>{{i.observaciones}}</td><td>{{i.fecha}}</td></tr>{% endfor %}</table>
+{% endblock %}

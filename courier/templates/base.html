@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>CourierApp</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#222}
+nav a{margin-right:14px;text-decoration:none;color:#1a56a0;font-weight:bold}
+input,select,textarea{padding:6px;margin:4px 8px 8px 0}
+button{padding:7px 14px;background:#1a56a0;color:#fff;border:0;border-radius:4px;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:12px}
+th,td{border:1px solid #ccc;padding:6px;text-align:left;font-size:14px}
+th{background:#eef3fa}
+.ok{background:#e6f6e9;padding:8px;margin:8px 0}.error{background:#fdeaea;padding:8px;margin:8px 0}
+</style></head><body>
+<h2>CourierApp – Gestión de pedidos y almacén</h2>
+<nav><a href="/clientes">Clientes</a><a href="/cotizar">Cotizar</a><a href="/pedidos">Pedidos</a><a href="/seguimiento">Seguimiento</a><a href="/almacen">Almacén</a><a href="/asistente">CourierBot</a></nav><hr>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="{{c}}">{{m}}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</body></html>

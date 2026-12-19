@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h3>Registrar cliente</h3>
+<form method="post">
+<input name="nombre" placeholder="Nombre completo">
+<select name="tipo_doc">{% for t in tipos %}<option>{{t}}</option>{% endfor %}</select>
+<input name="nro_doc" placeholder="N.º de documento">
+<input name="telefono" placeholder="Teléfono"><input name="correo" placeholder="Correo">
+<button>Guardar</button></form>
+<form method="get"><input name="q" value="{{q}}" placeholder="Buscar por nombre o documento"><button>Buscar</button></form>
+<table><tr><th>ID</th><th>Nombre</th><th>Documento</th><th>Teléfono</th><th>Correo</th></tr>
+{% for c in clientes %}<tr><td>{{c.id}}</td><td>{{c.nombre}}</td><td>{{c.tipo_doc}} {{c.nro_doc}}</td><td>{{c.telefono}}</td><td>{{c.correo}}</td></tr>{% endfor %}</table>
+{% endblock %}
